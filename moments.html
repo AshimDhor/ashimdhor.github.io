@@ -69,7 +69,6 @@
       <div class="pass-main">
         <div class="pass-top"><span>Boarding pass</span><span>NeurIPS 2026</span></div>
         <div class="pass-route">
-          <div><span class="code">IND</span><span class="city">India</span></div>
           <span class="plane" aria-hidden="true">&#9992;</span>
           <div><span class="code">SYD</span><span class="city">Sydney, Australia</span></div>
         </div>
@@ -88,15 +87,13 @@
     </div>
 
     <div class="trip-bar">
-      <p class="trip-hint">scroll or drag the strip &rarr; one stamp per day</p>
-      <div class="trip-nav">
-        <button type="button" id="trip-prev" aria-label="Previous day">&larr;</button>
-        <button type="button" id="trip-next" aria-label="Next day">&rarr;</button>
+      <p class="trip-hint">drag them around &middot; click one to look closer</p>
+      <div class="board-controls">
+        <button id="shuffle-neurips" type="button">&#x1F500; Shuffle</button>
+        <button id="tidy-neurips" type="button">Tidy up</button>
       </div>
     </div>
-    <div class="strip" id="strip" tabindex="0" aria-label="Trip, day by day">
-      <div class="strip-track" id="strip-track"></div>
-    </div>
+    <div class="board" id="board-neurips"></div>
   </section>
 
   <!-- ===== EVERYTHING ELSE: the scattered board ===== -->

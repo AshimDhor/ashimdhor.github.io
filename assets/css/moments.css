@@ -38,6 +38,7 @@
 
 .board-controls { display: flex; gap: 8px; }
 .board-controls button {
+  white-space: nowrap;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
@@ -314,97 +315,16 @@
     #2b2b2b 8px 11px, transparent 11px 12px, #2b2b2b 12px 13px, transparent 13px 16px);
 }
 
-/* Day strip */
+/* NeurIPS board controls */
 .trip-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 10px 16px;
   margin: 26px 0 6px;
 }
 .trip-hint { font-family: 'Caveat', cursive; font-size: 22px; color: var(--c-rust); }
-.trip-nav { display: flex; gap: 8px; }
-.trip-nav button {
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  border: 1px solid #d5cfc2;
-  background: #fffdf8;
-  font-size: 17px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.trip-nav button:hover { background: var(--c-text); color: #fff; }
-
-.strip {
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  cursor: grab;
-  margin: 0 -32px;
-  padding: 0 32px;
-  outline: none;
-}
-.strip.dragging { cursor: grabbing; scroll-snap-type: none; }
-.strip-track {
-  display: flex;
-  gap: 40px;
-  width: max-content;
-  padding: 18px 16px 36px;
-  /* The dotted flight path running through every postmark */
-  background: linear-gradient(90deg, #cfc6b4 0 6px, transparent 6px 12px) 0 66px / 12px 2px repeat-x;
-}
-.day { width: 270px; scroll-snap-align: start; }
-.day.wide { width: 540px; }
-.day-head { display: flex; align-items: center; gap: 14px; height: 132px; }
-
-/* Postmark stamp */
-.postmark {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 98px; height: 98px;
-  border-radius: 50%;
-  border: 2px solid var(--pm, var(--c-rust));
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5.5px var(--pm, var(--c-rust));
-  background: #fff;
-  color: var(--pm, var(--c-rust));
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  text-align: center;
-  line-height: 1.15;
-  transform: rotate(var(--pm-rot, -8deg));
-  opacity: 0.92;
-}
-.pm-day { font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
-.pm-date { font-size: 9.5px; letter-spacing: 0.06em; margin-top: 3px; }
-.pm-city { font-size: 8px; letter-spacing: 0.1em; margin-top: 2px; opacity: 0.8; }
-.day-title {
-  font-family: 'Caveat', cursive;
-  font-size: 25px;
-  line-height: 1.1;
-  color: #2b2b2b;
-}
-
-.day-photos {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 26px;
-  align-items: start;
-  padding-top: 8px;
-}
-.day.wide .day-photos { grid-template-columns: 1fr 1fr; }
-.trip .polaroid {
-  position: relative;
-  width: auto;
-  transform: rotate(var(--r, 0deg));
-  transition: transform 0.35s cubic-bezier(.2, .9, .25, 1.2), box-shadow 0.25s;
-  cursor: zoom-in;
-}
-.trip .polaroid:hover,
-.trip .polaroid:focus-visible { transform: rotate(0deg) scale(1.04); z-index: 5; outline: none; }
-.trip .polaroid .caption { font-size: 21px; }
-
 /* Everything-else heading */
 .board-head {
   max-width: var(--max-w);
@@ -426,7 +346,6 @@
 
 @media (max-width: 640px) {
   .trip, .board-head { padding: 0 16px; }
-  .strip { margin: 0 -16px; padding: 0 16px; }
   .pass { grid-template-columns: 1fr; transform: none; }
   .pass-main { padding: 0 18px 18px; }
   .pass-top { margin: 0 -18px 16px; padding: 10px 18px; }
@@ -434,7 +353,4 @@
   .pass-stub { border-left: 0; border-top: 2px dashed #e3dccd; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .pass-stub::before, .pass-stub::after { display: none; }
   .barcode { flex: 1 0 100%; height: 28px; }
-  .day { width: min(78vw, 270px); }
-  .day.wide { width: min(86vw, 420px); }
-  .trip .polaroid .caption { font-size: 18px; }
 }
