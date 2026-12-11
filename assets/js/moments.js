@@ -50,8 +50,8 @@ var topZ = 100;
 var rand = function (a, b) { return a + Math.random() * (b - a); };
 
 // A scattered polaroid board: drag the photos around, shuffle, tidy, click to open
-var makeBoard = function (board, list, dir, btnShuffle, btnTidy) {
-  var mode = 'scatter';
+var mode = 'scatter'; // shared by every board, so one Shuffle/Tidy pair drives them all
+var makeBoard = function (board, list, dir) {
   list.forEach(function (m) { m.dir = dir; });
 
   // Build the cards
@@ -129,20 +129,15 @@ var makeBoard = function (board, list, dir, btnShuffle, btnTidy) {
     setTimeout(function () { cards.forEach(function (el) { el.style.transitionDelay = ''; }); }, 2200);
   };
 
-  // Controls
-  btnShuffle.addEventListener('click', function () {
-    mode = 'scatter';
-    btnTidy.classList.remove('on');
+  var shuffle = function () {
     var order = cards.slice().sort(function () { return Math.random() - 0.5; });
     order.forEach(function (el, i) { el.style.zIndex = i + 1; });
     layout(order);
-  });
-  btnTidy.addEventListener('click', function () {
-    mode = mode === 'tidy' ? 'scatter' : 'tidy';
-    btnTidy.classList.toggle('on', mode === 'tidy');
+  };
+  var relayout = function () {
     cards.forEach(function (el) { el.style.zIndex = ''; });
     layout();
-  });
+  };
 
   // Drag with a mouse; tap or click opens the photo
   var drag = null;
@@ -183,6 +178,7 @@ var makeBoard = function (board, list, dir, btnShuffle, btnTidy) {
   });
 
   deal();
+  return { shuffle: shuffle, relayout: relayout };
 };
 
 // Lightbox
@@ -241,7 +237,20 @@ box.addEventListener('touchend', function (e) {
   touchX = null;
 });
 
-makeBoard(document.getElementById('board-neurips'), NEURIPS, NEURIPS_DIR,
-  document.getElementById('shuffle-neurips'), document.getElementById('tidy-neurips'));
-makeBoard(document.getElementById('board'), MOMENTS, DIR,
-  document.getElementById('shuffle'), document.getElementById('tidy'));
+var boards = [
+  makeBoard(document.getElementById('board-neurips'), NEURIPS, NEURIPS_DIR),
+  makeBoard(document.getElementById('board'), MOMENTS, DIR)
+];
+
+// One Shuffle / Tidy up pair for every board
+var btnTidy = document.getElementById('tidy');
+document.getElementById('shuffle').addEventListener('click', function () {
+  mode = 'scatter';
+  btnTidy.classList.remove('on');
+  boards.forEach(function (b) { b.shuffle(); });
+});
+btnTidy.addEventListener('click', function () {
+  mode = mode === 'tidy' ? 'scatter' : 'tidy';
+  btnTidy.classList.toggle('on', mode === 'tidy');
+  boards.forEach(function (b) { b.relayout(); });
+});
