@@ -61,11 +61,52 @@
       <p class="scribble">people, places &amp; plates that are close to me</p>
       <!-- <p class="hint">drag them around &middot; click one to look closer</p> -->
     </div>
+  </header>
+
+  <!-- ===== NEURIPS 2026 TRIP: boarding pass + day-by-day strip (photos are listed in assets/js/moments.js) ===== -->
+  <section class="trip" id="neurips26" aria-label="NeurIPS 2026, Sydney">
+    <div class="pass">
+      <div class="pass-main">
+        <div class="pass-top"><span>Boarding pass</span><span>NeurIPS 2026</span></div>
+        <div class="pass-route">
+          <div><span class="code">IND</span><span class="city">India</span></div>
+          <span class="plane" aria-hidden="true">&#9992;</span>
+          <div><span class="code">SYD</span><span class="city">Sydney, Australia</span></div>
+        </div>
+        <div class="pass-fields">
+          <div><span>Passenger</span>Ashim Dhor</div>
+          <div><span>Dates</span>06&ndash;12 Dec 2026</div>
+          <div><span>Gate</span>Poster hall</div>
+          <div><span>Posters</span>2</div>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <span class="stub-title">NeurIPS&rsquo;26</span>
+        <span class="stub-line">7 days &middot; 12 photos &middot; 2 videos</span>
+        <span class="barcode" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="trip-bar">
+      <p class="trip-hint">scroll or drag the strip &rarr; one stamp per day</p>
+      <div class="trip-nav">
+        <button type="button" id="trip-prev" aria-label="Previous day">&larr;</button>
+        <button type="button" id="trip-next" aria-label="Next day">&rarr;</button>
+      </div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Trip, day by day">
+      <div class="strip-track" id="strip-track"></div>
+    </div>
+  </section>
+
+  <!-- ===== EVERYTHING ELSE: the scattered board ===== -->
+  <div class="board-head">
+    <h2>Everything else</h2>
     <div class="board-controls">
       <button id="shuffle" type="button">&#x1F500; Shuffle</button>
       <button id="tidy" type="button">Tidy up</button>
     </div>
-  </header>
+  </div>
 
   <main class="board-wrap">
     <div class="board" id="board"></div>
