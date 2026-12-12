@@ -28,12 +28,14 @@ var DIR = 'assets/img/moments/';
 // NeurIPS 2026, Sydney, in the order the photos were taken
 var NEURIPS_DIR = 'assets/img/moments/neurips26/';
 var NEURIPS = [
+  { video: 'icc.mp4', poster: 'icc-poster.jpg', w: 720, h: 406, caption: 'ICC Sydney at night', date: 'Arrival · 05 Dec' },
   { src: 'n02.jpg', w: 1600, h: 1200, caption: 'Waiting for the sun, Coogee', date: 'Day 1 · 06 Dec, 5:44 am' },
   { src: 'n01.jpg', w: 1600, h: 1200, caption: 'And there it is', date: 'Day 1 · 06 Dec, 6:11 am' },
   { video: 'coogee.mp4', poster: 'coogee-poster.jpg', w: 720, h: 406, caption: 'Waves on the Coogee rocks', date: 'Day 1 · 06 Dec' },
   { src: 'n03.jpg', w: 1600, h: 1067, caption: 'Coogee beach trip with friends', date: 'Day 1 · 06 Dec' },
   { src: 'n04.jpg', w: 1600, h: 1200, caption: 'Sydney Opera House', date: 'Day 1 · 06 Dec, 5:18 pm' },
   { src: 'n05.jpg', w: 1600, h: 1200, caption: 'Exploring Sydney: the Opera House', date: 'Day 1 · 06 Dec' },
+  { src: 'n13.jpg', w: 1344, h: 756, caption: 'Me at the harbour', date: 'Dec 2026' },
   { src: 'n06.jpg', w: 1600, h: 1200, caption: 'Meeting with Dr. Pin-Yu Chen, IBM Research Scientist', date: 'Day 2 · 07 Dec' },
   { src: 'n07.jpg', w: 1600, h: 1156, caption: 'Poster session: the ITNet paper', date: 'Day 3 · 08 Dec' },
   { src: 'n08.jpg', w: 1200, h: 1600, caption: 'NeurIPS snacks', date: 'Day 3 · 08 Dec' },
